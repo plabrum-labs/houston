@@ -1,0 +1,39 @@
+<footer>
+  <nav aria-label="Footer">
+    <div>
+      <h2>Products</h2>
+      <a href="/kiln/">Kiln</a>
+      <a href="/ouro/">Ouro</a>
+    </div>
+    <div>
+      <h2>Research</h2>
+      <a href="/#research">Our approach</a>
+      <a href="/blog/">Blog</a>
+    </div>
+    <div>
+      <h2>Lab</h2>
+      <a href="/">Houston Labs</a>
+      <a href="/careers/">Careers</a>
+    </div>
+  </nav>
+  <small>Houston Labs © {new Date().getFullYear()}</small>
+</footer>
+
+<style>
+  footer {
+    width:min(88%,944px);
+    margin:clamp(36px,6vw,96px) auto 0;
+    padding:32px 0 28px;
+    border-top:1px solid #ededed;
+    color:#282627;
+    font:14px/1.4 "Helvetica Neue",Arial,sans-serif;
+  }
+  nav { display:grid; grid-template-columns:repeat(3,1fr); gap:36px 20px; }
+  h2 { font-size:13px; color:#595659; margin-bottom:5px; }
+  a { display:block; width:fit-content; padding:6px 0; }
+  a:hover { text-decoration:underline; text-underline-offset:4px; }
+  small { display:block; margin-top:52px; color:#595659; font-size:14px; }
+  @media(max-width:540px) {
+    nav { grid-template-columns:repeat(2,1fr); }
+  }
+</style>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="944" height="240" viewBox="0 0 944 240">
+  <title>Houston Street</title>
+  <defs>
+    <path id="O" d="M40 2C65 2 80 25 80 56S64 110 40 110 0 87 0 56 16 2 40 2ZM39 9C23 9 15 27 15 54S24 103 41 103 65 84 65 58 56 9 39 9Z"/>
+    <path id="S" d="M57 3H62L64 32H59C54 15 46 9 33 9 22 9 15 16 15 26 15 48 68 46 68 79 68 98 53 110 34 110 19 110 11 102 8 109H3L0 77H5C11 94 20 103 35 103 47 103 55 95 55 84 55 60 3 62 3 30 3 13 16 2 33 2 47 2 54 10 57 3Z"/>
+  </defs>
+  <rect width="944" height="240" fill="#15194a"/>
+  <g fill="none">
+    <rect x="12" y="12" width="920" height="216" stroke="#999ed5" stroke-width="8"/>
+    <rect x="24" y="24" width="896" height="192" stroke="#5156a0" stroke-width="12"/>
+    <rect x="34" y="34" width="876" height="172" stroke="#e1e5ff" stroke-width="7"/>
+    <rect x="43" y="43" width="858" height="154" stroke="#7f84ba" stroke-width="2"/>
+  </g>
+  <g transform="translate(65 64)" fill="#f5f6ff" fill-rule="evenodd" stroke="#f5f6ff" stroke-width="1.5">
+    <path d="M1 5H36V9L26 12V50H56V12L46 9V5H81V9L71 12V100L81 103V107H46V103L56 100V58H26V100L36 103V107H1V103L11 100V12L1 9Z"/>
+    <use xlink:href="#O" x="89"/>
+    <path transform="translate(176)" d="M0 5H36V9L25 12V72Q25 100 47 100 69 100 69 72V12L58 9V5H87V9L78 12V72Q78 110 43 110 10 110 10 74V12L0 9Z"/>
+    <use xlink:href="#S" x="268"/>
+    <path id="T" transform="translate(343)" d="M2 5H76L78 31H73Q69 12 54 12H46V100L58 103V107H20V103L32 100V12H24Q9 12 5 31H0Z"/>
+    <use xlink:href="#O" x="426"/>
+    <path transform="translate(513)" d="M0 5H24L71 81V12L60 9V5H89V9L79 12V109H72L19 25V100L30 103V107H0V103L10 100V12L0 9Z"/>
+    <path stroke="none" d="M611 61L646 42L652 57Z"/>
+    <use xlink:href="#S" x="660"/>
+    <use xlink:href="#T" x="392"/>
+    <rect x="800" y="94" width="13" height="13"/>
+  </g>
+</svg>

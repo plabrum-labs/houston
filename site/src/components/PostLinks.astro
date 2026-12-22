@@ -1,0 +1,22 @@
+---
+const posts = [
+  { title: "You should delete your database server", href: "/blog/you-should-delete-your-database-server/" },
+  { title: "Accounting should be declarative", href: "/blog/accounting-should-be-declarative/" },
+];
+const { showStatus = false } = Astro.props;
+---
+
+{posts.map(({ title, href }) => (
+  <span>
+    <a href={href}>{title}</a>
+    {showStatus && <small>Coming soon</small>}
+  </span>
+))}
+
+<style>
+  span { display:block; margin-top:.35em; }
+  span:has(small) + span { margin-top:1.4em; }
+  a { color:#34488c; text-decoration:underline; text-underline-offset:4px; }
+  a:hover { color:#111534; }
+  small { display:block; margin-top:8px; color:#595659; font:14px "Helvetica Neue",Arial,sans-serif; }
+</style>

@@ -1,0 +1,32 @@
+---
+import Header from "../components/Header.astro";
+import Base from "./Base.astro";
+
+interface Props {
+  title: string;
+  summary?: string;
+}
+const { title, summary } = Astro.props;
+---
+
+<Base title={`${title} — Houston Labs`}>
+  <div>
+    <Header />
+    <main>
+      <h1>{title}</h1>
+      {summary && <p class="summary">{summary}</p>}
+      <p><slot /></p>
+      <a href="/#research">Read about our research →</a>
+    </main>
+  </div>
+</Base>
+
+<style>
+  div { min-height:65svh; display:flow-root; background:linear-gradient(#edf0ff,white 75%); color:#10112b; }
+  main { width:min(88%,740px); margin:10svh auto; font-family:"Helvetica Neue",Arial,sans-serif; }
+  h1 { font-size:clamp(44px,6vw,80px); letter-spacing:-.055em; }
+  p { margin:1em 0 2em; font:20px/1.5 Georgia,serif; }
+  .summary { font-size:clamp(24px,2.3vw,32px); line-height:1.25; margin:.6em 0 1em; text-wrap:balance; }
+  a { color:#343be4; }
+  a:hover { text-decoration:underline; }
+</style>

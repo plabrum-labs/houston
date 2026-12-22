@@ -1,0 +1,41 @@
+---
+const links = [
+  { name: "Kiln", href: "/kiln/" },
+  { name: "Ouro", href: "/ouro/" },
+  { name: "Blog", href: "/blog/" },
+  { name: "Careers", href: "/careers/" },
+];
+---
+
+<header>
+  <a href="/" aria-label="Houston Labs home">
+    <img src="/houston-labs.svg" alt="Houston Labs" width="124" height="14" />
+  </a>
+  <nav aria-label="Main">
+    {links.map(({ name, href }) => (
+      <a href={href} aria-current={Astro.url.pathname === href ? "page" : undefined}>{name}</a>
+    ))}
+  </nav>
+</header>
+
+<style>
+  header,nav { display:flex; align-items:center; }
+  header {
+    width:min(94%,1600px);
+    height:52px;
+    margin:auto;
+    justify-content:space-between;
+    color:#10112b;
+    font:14px "Helvetica Neue",Arial,sans-serif;
+    letter-spacing:-.025em;
+  }
+  nav { gap:clamp(16px,2vw,28px); }
+  nav a { padding-block:12px; }
+  nav a:hover, a[aria-current] { text-decoration:underline; text-underline-offset:5px; }
+  @media(max-width:540px) {
+    header { height:46px; font-size:13px; }
+    img { width:clamp(86px,27vw,112px); }
+    nav { gap:clamp(10px,3vw,16px); }
+  }
+
+</style>
