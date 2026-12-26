@@ -83,6 +83,38 @@ resource "cloudflare_record" "app" {
   proxied = true
 }
 
+# Only has to be proxied: the redirect below answers before the request reaches the target.
+resource "cloudflare_record" "www" {
+  zone_id = data.cloudflare_zone.houstonlabs.id
+  name    = "www"
+  type    = "CNAME"
+  content = "houstonlabs.co"
+  ttl     = 1 # automatic; required when proxied
+  proxied = true
+}
+
+resource "cloudflare_ruleset" "redirects" {
+  zone_id = data.cloudflare_zone.houstonlabs.id
+  name    = "Redirects"
+  kind    = "zone"
+  phase   = "http_request_dynamic_redirect"
+
+  rules {
+    description = "www to houstonlabs.co"
+    expression  = "(http.host eq \"www.houstonlabs.co\")"
+    action      = "redirect"
+    action_parameters {
+      from_value {
+        status_code           = 301
+        preserve_query_string = true
+        target_url {
+          expression = "concat(\"https://houstonlabs.co\", http.request.uri.path)"
+        }
+      }
+    }
+  }
+}
+
 output "deployment_urls" {
   description = "API endpoints that start a production build of each Pages project"
   value = [

@@ -1,5 +1,5 @@
 variable "cloudflare_api_token" {
-  description = "Cloudflare API token with Account: Cloudflare Pages Edit and Zone: DNS Edit + Zone Read on houstonlabs.co"
+  description = "Cloudflare API token with Account: Cloudflare Pages Edit and Zone: DNS Edit, Single Redirect Edit and Zone Read on houstonlabs.co"
   type        = string
   sensitive   = true
 }

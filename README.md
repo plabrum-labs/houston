@@ -36,8 +36,8 @@ houstonlabs.co and `houston-app` serves app.houstonlabs.co. Cloudflare builds an
 both on every push to `main`, and builds a preview for every PR. The app has no `404.html`,
 so Pages serves `index.html` for unknown paths and React Router handles deep links.
 
-`infra/` is the Terraform that creates the two Pages projects, their custom domains and the
-DNS records. `.github/workflows/terraform.yml` runs `plan` on PRs that touch `infra/` and
+`infra/` is the Terraform that creates the two Pages projects, their custom domains, the
+DNS records and the redirect from www.houstonlabs.co to houstonlabs.co. `.github/workflows/terraform.yml` runs `plan` on PRs that touch `infra/` and
 `apply` on merge to `main`, then starts a build of both projects. State is in S3 (`tf-state-marlin-us-east-1`,
 `plabrum-labs/houston/`), reached through the `OIDC_ROLE_ARN` org secret; Cloudflare access
 is the `CLOUDFLARE_API_TOKEN` org secret.
