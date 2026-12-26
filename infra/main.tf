@@ -59,6 +59,8 @@ module "app" {
 locals {
   build_env = {
     NODE_VERSION = "24"
+    # Pages would otherwise run npm install in the app's own folder before our pnpm install.
+    SKIP_DEPENDENCY_INSTALL = "true"
   }
 }
 
@@ -79,6 +81,14 @@ resource "cloudflare_record" "app" {
   content = module.app.subdomain
   ttl     = 1 # automatic; required when proxied
   proxied = true
+}
+
+output "deployment_urls" {
+  description = "API endpoints that start a production build of each Pages project"
+  value = [
+    for name in [module.site.project_name, module.app.project_name] :
+    "https://api.cloudflare.com/client/v4/accounts/${var.cloudflare_account_id}/pages/projects/${name}/deployments"
+  ]
 }
 
 output "site_subdomain" {
