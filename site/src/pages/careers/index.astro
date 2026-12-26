@@ -1,0 +1,22 @@
+---
+import Press from "../../layouts/Press.astro";
+import { getJobs } from "../../lib/content";
+
+const jobs = await getJobs();
+const intro = "We like writing beautiful code and finding daring solutions.";
+---
+
+<Press title="Careers" description={intro}>
+  <div class="head"><h1>Careers</h1><p class="dek">{intro}</p></div>
+  <ul class="roles">
+    {jobs.map(({ id, data }) => (
+      <li>
+        <a href={`/careers/${id}/`}>
+          <strong>{data.title}</strong>
+          <span>{data.location}</span>
+          <span>{data.type}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</Press>

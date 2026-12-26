@@ -1,0 +1,92 @@
+.detail .stage {
+  position: relative;
+  height: max(66svh, 460px);
+  overflow: hidden;
+}
+.detail main {
+  position: relative;
+  background: #f1edf0;
+}
+.detail > footer {
+  background: #f1edf0;
+}
+.detail .head.over {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  padding-bottom: 40px;
+  pointer-events: none;
+}
+.detail .head h1 {
+  font-size: clamp(84px, 14.5vw, 250px);
+  line-height: 0.82;
+  letter-spacing: -0.065em;
+  margin-left: -0.045em;
+}
+
+.kiln .stage {
+  height: max(100svh, 520px);
+}
+.kiln .head {
+  padding-top: clamp(48px, 8vw, 120px);
+}
+.kiln .text {
+  padding-top: clamp(20px, 3vw, 40px);
+}
+/* The sentence is set in the Caslon of the logo. */
+.sentence {
+  position: absolute;
+  left: var(--pad);
+  right: var(--pad);
+  bottom: 100%;
+  height: calc(max(100svh, 520px) - 92px);
+  color: #ffe9d6;
+  font: 400 min(8.4vw, 12.6svh, 170px)/0.97 var(--font-caslon);
+  letter-spacing: -0.024em;
+}
+.sentence span,
+.cut {
+  white-space: nowrap;
+}
+.sentence > span {
+  white-space: normal;
+}
+.cut {
+  display: inline;
+  text-align: left;
+  letter-spacing: inherit;
+  line-height: inherit;
+  background: linear-gradient(#ff7a2f, #ff7a2f) 0 58%/0 0.055em no-repeat;
+  transition:
+    background-size 0.45s ease-in,
+    color 0.45s;
+}
+.cut[hidden] {
+  display: none;
+}
+.cut:hover {
+  color: #ff9a5c;
+}
+.cut.struck {
+  background-size: 100% 0.055em;
+  color: #ff9a5c;
+}
+
+@media (max-width: 760px) {
+  .detail .stage {
+    height: 80svh;
+  }
+  .kiln .stage {
+    height: 100svh;
+  }
+  .sentence {
+    height: calc(100svh - 116px);
+    font-size: min(9.6vw, 8svh);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cut {
+    transition: none;
+  }
+}

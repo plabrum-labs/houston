@@ -1,0 +1,43 @@
+---
+import { render, type CollectionEntry } from "astro:content";
+import Footer from "../components/Footer.astro";
+import KilnSentence from "../components/KilnSentence.astro";
+import Stage from "../components/Stage.astro";
+import Base from "../layouts/Base.astro";
+import { getProducts } from "../lib/content";
+
+export async function getStaticPaths() {
+  const products = await getProducts();
+  return products.map((product) => ({ params: { product: product.id }, props: { product } }));
+}
+
+interface Props {
+  product: CollectionEntry<"products">;
+}
+
+const { product } = Astro.props;
+const { name, line, summary, order, backdrop } = product.data;
+const { Content } = await render(product);
+// Kiln's stage holds a sentence, so its title goes below. The others have theirs over the object.
+const isKiln = product.id === "kiln";
+---
+
+<Base title={name} description={summary} class={`detail ${product.id}`}>
+  <Stage tone={order} />
+  <main>
+    {isKiln && <KilnSentence />}
+    <div class:list={["head", { over: !isKiln, light: !isKiln && backdrop === "dark" }]}>
+      <h1>{name}</h1>
+      <p class="dek">{line}</p>
+    </div>
+    <div class="text">
+      <p class="first">{summary}</p>
+      <Content />
+    </div>
+  </main>
+  <Footer />
+</Base>
+
+<script>
+  import "../scripts/product";
+</script>

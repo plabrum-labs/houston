@@ -1,0 +1,25 @@
+---
+import Press from "../../layouts/Press.astro";
+import { getArticles } from "../../lib/content";
+
+const articles = await getArticles();
+---
+
+<Press title="Articles" description="Articles from Houston Labs, a systems research lab in New York." kind="articles">
+  <div class="head"><h1>Articles</h1></div>
+  <ul class="covers">
+    {articles.map(({ id, data }, i) => (
+      <li>
+        <a class="cover" style={`--g:${data.ground};--i:${data.ink}`} href={`/articles/${id}/`}>
+          <span class="plate">
+            {/* Not run through <Image>: resizing or lossy compression would blur the dithering. */}
+            <img src={data.cover.src} width={data.cover.width} height={data.cover.height} alt="" loading={i < 3 ? "eager" : "lazy"} />
+            <strong class:list={{ long: data.title.length > 40 }}>{data.title}</strong>
+          </span>
+          <p>{data.summary}</p>
+        </a>
+      </li>
+    ))}
+  </ul>
+  <p class="credits">Cover art from the Cleveland Museum of Art, CC0: Piranesi, Avanco del Tempio della Concordia and Prisoners on a Projecting Platform; relief portrait head of the emperor Balbinus; pair of earrings with Vishnu riding Garuda; David Roberts, The Great Temple of Aboo-Simble; Loewy and Puiseux, Photographie Lunaire.</p>
+</Press>

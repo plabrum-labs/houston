@@ -1,0 +1,147 @@
+.home .stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}
+.home main {
+  position: relative;
+  margin-top: -100svh;
+  pointer-events: none;
+}
+.home main a,
+.home main footer {
+  pointer-events: auto;
+}
+.home .hero {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.home .hero .wordmark {
+  padding: 62px var(--pad) 0;
+}
+.hero .tall {
+  display: none;
+}
+.live:not(.docked) .home .wordmark .tri {
+  visibility: hidden;
+}
+.hero .say {
+  display: block;
+  margin-top: 16px;
+  text-align: right;
+  font: 22px/1 var(--font-gentium);
+}
+.say small {
+  font-size: 0.8em;
+}
+.intro {
+  position: absolute;
+  left: var(--pad);
+  bottom: clamp(30px, 5svh, 56px);
+  max-width: 21em;
+  font-size: clamp(25px, 3vw, 48px);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  text-wrap: pretty;
+}
+.home header .logo {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.3s,
+    visibility 0.3s;
+}
+.home.away header .logo {
+  opacity: 1;
+  visibility: visible;
+}
+
+.lead-in {
+  height: 85svh;
+}
+.product {
+  height: 115svh;
+  padding: 39svh var(--pad) 0;
+}
+/* Ouro holds still while the footer rises beneath it. */
+.product:last-of-type {
+  height: 165svh;
+}
+.product:last-of-type > div {
+  position: sticky;
+  top: 39svh;
+  padding-bottom: 26px;
+}
+.product h2 {
+  font-size: clamp(76px, min(14.5vw, 23svh), 250px);
+  line-height: 0.82;
+  letter-spacing: -0.065em;
+  margin-left: -0.045em;
+}
+.product p {
+  margin-bottom: 10px;
+  font-size: clamp(17px, 1.35vw, 21px);
+  line-height: 1.4;
+  max-width: min(27em, 34vw);
+  text-wrap: pretty;
+}
+.product .line {
+  margin: 26px 0 12px;
+  font-size: clamp(20px, 1.9vw, 28px);
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.product .off a {
+  pointer-events: none;
+}
+html:not(.live) .end {
+  background: #fff;
+}
+
+@media (max-width: 760px) {
+  .hero .wide {
+    display: none;
+  }
+  .hero .tall {
+    display: block;
+  }
+  .home .hero .wordmark {
+    padding-top: 78px;
+  }
+  .hero .say {
+    margin-top: 12px;
+    font-size: 19px;
+  }
+  .product {
+    padding-top: 46svh;
+  }
+  .product:last-of-type > div {
+    top: 46svh;
+  }
+  .product p {
+    max-width: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home header .logo {
+    transition: none;
+  }
+}
+/* The backdrops are normally coloured by the script as you scroll. */
+@media (scripting: none) {
+  .product:nth-of-type(1) {
+    background: var(--kiln-ground);
+  }
+  .product:nth-of-type(2) {
+    background: var(--sema-ground);
+  }
+  .product:nth-of-type(3) {
+    background: var(--gloss-ground);
+  }
+  .product:nth-of-type(4) {
+    background: var(--ouro-ground);
+  }
+}

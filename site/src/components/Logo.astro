@@ -1,0 +1,37 @@
+---
+import { LOGO_TRIANGLE } from "../object/model";
+
+interface Props {
+  /** Breaks after HOUSTON, so the letters stay large on narrow screens. */
+  stacked?: boolean;
+  /** Draws the triangle in the logo blue. Otherwise it takes the text colour. */
+  blue?: boolean;
+  class?: string;
+}
+
+const { stacked = false, blue = false, class: className } = Astro.props;
+
+const O =
+  "M40 2C65 2 80 25 80 56S64 110 40 110 0 87 0 56 16 2 40 2ZM39 9C23 9 15 27 15 54S24 103 41 103 65 84 65 58 56 9 39 9Z";
+const S =
+  "M57 3H62L64 32H59C54 15 46 9 33 9 22 9 15 16 15 26 15 48 68 46 68 79 68 98 53 110 34 110 19 110 11 102 8 109H3L0 77H5C11 94 20 103 35 103 47 103 55 95 55 84 55 60 3 62 3 30 3 13 16 2 33 2 47 2 54 10 57 3Z";
+---
+
+<svg class={className} viewBox={stacked ? "0 0 604 232" : "0 0 978 112"} aria-hidden="true">
+  <g fill="currentColor" fill-rule="evenodd" stroke="currentColor">
+    <path d="M1 5H36V9L26 12V50H56V12L46 9V5H81V9L71 12V100L81 103V107H46V103L56 100V58H26V100L36 103V107H1V103L11 100V12L1 9Z"></path>
+    <path transform="translate(89)" d={O}></path>
+    <path transform="translate(176)" d="M0 5H36V9L25 12V72Q25 100 47 100 69 100 69 72V12L58 9V5H87V9L78 12V72Q78 110 43 110 10 110 10 74V12L0 9Z"></path>
+    <path transform="translate(268)" d={S}></path>
+    <path transform="translate(343)" d="M2 5H76L78 31H73Q69 12 54 12H46V100L58 103V107H20V103L32 100V12H24Q9 12 5 31H0Z"></path>
+    <path transform="translate(426)" d={O}></path>
+    <path transform="translate(513)" d="M0 5H24L71 81V12L60 9V5H89V9L79 12V109H72L19 25V100L30 103V107H0V103L10 100V12L0 9Z"></path>
+    <g transform={stacked ? "translate(-374 120)" : undefined}>
+      <path class="tri" fill={blue ? "#363fd0" : undefined} stroke="none" d={`M${LOGO_TRIANGLE.map(([x, y]) => `${x} ${y}`).join("L")}Z`}></path>
+      <path transform="translate(663)" d="M0 5H37V9L25 12V100H43Q59 100 65 78H70L66 107H0V103L10 100V12L0 9Z"></path>
+      <path transform="translate(737)" d="M0 107V103L8 100L41 3H48L81 100L89 103V107H54V103L65 100L56 72H25L16 100L27 103V107ZM28 64H54L41 24Z"></path>
+      <path transform="translate(831)" d="M0 5H37Q70 5 70 29 70 47 52 53 75 58 75 78 75 107 39 107H0V103L10 100V12L0 9ZM25 12V50H35Q55 50 55 30 55 12 35 12ZM25 57V100H37Q59 100 59 79 59 57 35 57Z"></path>
+      <path transform="translate(909)" d={S}></path>
+    </g>
+  </g>
+</svg>

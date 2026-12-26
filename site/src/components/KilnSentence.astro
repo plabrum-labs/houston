@@ -1,0 +1,22 @@
+---
+import { Font } from "astro:assets";
+import { Button } from "./ui/button";
+
+const clauses = [
+  " which talks to a cache,",
+  " which talks to Postgres,",
+  " which talks to a pipeline,",
+  " which talks to ClickHouse,",
+];
+---
+
+<Font cssVariable="--font-caslon" preload />
+<div class="sentence">
+  <p class="sr">Your app talks to an API, which talks to your data.</p>
+  <span aria-hidden="true"><span>Your app talks to an API,</span>{clauses.map((clause) => <button class="cut" tabindex="-1">{clause}</button>)}{" "}<span>which talks to your data.</span></span>
+  <Button id="restore" variant="text" size="text" className="invisible absolute bottom-[22px] left-0 font-sans text-lg/[1.4] tracking-normal">Put it all back</Button>
+</div>
+
+<script>
+  import "../scripts/kiln";
+</script>

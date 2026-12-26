@@ -1,0 +1,16 @@
+---
+import type { ComponentProps } from "astro/types";
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+import Base from "./Base.astro";
+
+type Props = Omit<ComponentProps<typeof Base>, "class"> & { kind?: "articles" | "article" | "job" };
+
+const { kind, ...rest } = Astro.props;
+---
+
+<Base {...rest} class={["press", kind].filter(Boolean).join(" ")}>
+  <Header />
+  <main><slot /></main>
+  <Footer />
+</Base>
