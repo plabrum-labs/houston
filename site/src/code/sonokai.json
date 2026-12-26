@@ -1,0 +1,22 @@
+{
+  "name": "sonokai",
+  "colors": { "editor.background": "#2c2e34", "editor.foreground": "#e2e2e3" },
+  "settings": [
+    { "scope": "comment", "settings": { "foreground": "#7f8490" } },
+    { "scope": ["keyword", "storage"], "settings": { "foreground": "#fc5d7c" } },
+    { "scope": ["string", "constant.other.format-spec"], "settings": { "foreground": "#e7c664" } },
+    { "scope": "meta.embedded", "settings": { "foreground": "#e2e2e3" } },
+    {
+      "scope": ["entity.name.function", "support.function", "entity.name.type.constructor", "constant.character.escape"],
+      "settings": { "foreground": "#9ed072" }
+    },
+    { "scope": ["entity.name.type", "support.type", "entity.name.namespace"], "settings": { "foreground": "#76cce0" } },
+    {
+      "scope": ["constant.numeric", "constant.language", "variable.language"],
+      "settings": { "foreground": "#b39df3" }
+    },
+    { "scope": "variable.other.member", "settings": { "foreground": "#f39660" } },
+    { "scope": "punctuation", "settings": { "foreground": "#7f8490" } },
+    { "scope": "punctuation.section.embedded", "settings": { "foreground": "#e7c664" } }
+  ]
+}

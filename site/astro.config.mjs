@@ -1,15 +1,24 @@
 // @ts-check
+import { readFileSync } from "node:fs";
 import react from "@astrojs/react";
 import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig, fontProviders } from "astro/config";
+import sonokai from "./src/code/sonokai.json" with { type: "json" };
+
+// Copied from editors/textmate/ in the ouro repo, which generates it. Copy it again when the syntax changes.
+// Read rather than imported, because the type TypeScript infers for the JSON doesn't fit Shiki's grammar type.
+const ouro = JSON.parse(readFileSync(new URL("./src/code/ouro.tmLanguage.json", import.meta.url), "utf8"));
 
 export default defineConfig({
   site: "https://houstonlabs.co",
   integrations: [react(), sitemap()],
   vite: { plugins: [tailwindcss()] },
   prefetch: { prefetchAll: true },
-  markdown: { syntaxHighlight: false },
+  markdown: {
+    // Shiki matches a code fence's language to the grammar's name, and is case-sensitive.
+    shikiConfig: { langs: [{ ...ouro, name: "ouro" }], theme: { ...sonokai, type: "dark" } },
+  },
   // Downloaded at build time and served from our own domain.
   fonts: [
     {

@@ -139,8 +139,6 @@ footer nav a {
 .text pre {
   margin: 1.4em 0;
   padding: 20px;
-  background: #042c28;
-  color: #f6ecbc;
 }
 
 @media (max-width: 760px) {
