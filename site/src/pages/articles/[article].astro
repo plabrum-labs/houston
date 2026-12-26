@@ -1,0 +1,33 @@
+---
+import { render, type CollectionEntry } from "astro:content";
+import Press from "../../layouts/Press.astro";
+import { getArticles } from "../../lib/content";
+
+export async function getStaticPaths() {
+  const articles = await getArticles();
+  return articles.map((article, i) => ({
+    params: { article: article.id },
+    props: { article, next: articles[(i + 1) % articles.length] },
+  }));
+}
+
+interface Props {
+  article: CollectionEntry<"articles">;
+  next: CollectionEntry<"articles">;
+}
+
+const { article, next } = Astro.props;
+const { title, summary, cover, ground, ink } = article.data;
+const { Content } = await render(article);
+---
+
+<Press title={title} description={summary} kind="article" style={`--g:${ground};--i:${ink}`}>
+  <div class="head" style={`--art:url(${cover.src})`}>
+    <h1>{title}</h1>
+    <p class="dek">{summary}</p>
+  </div>
+  <div class="text">
+    <Content />
+    <p class="next">Next: <a href={`/articles/${next.id}/`}>{next.data.title}</a></p>
+  </div>
+</Press>

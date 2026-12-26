@@ -1,11 +1,11 @@
 # Houston — Claude Code Guidelines
 
-Houston is a platform built on the inlined snacks stack: a Litestar + async
-SQLAlchemy backend with per-tenant RLS. Area-specific rules live alongside the
-code and auto-load when you work there:
+Houston is two static frontends in a pnpm workspace: an Astro landing page in
+`site/` (houstonlabs.co) and a Vite + React app in `app/` (app.houstonlabs.co).
+See [README.md](README.md). `infra/` is Terraform for the Cloudflare side.
 
-- Backend (`backend/`) — see [backend/CLAUDE.md](backend/CLAUDE.md)
-- Infra & CI/CD (`infra/`) — see [infra/CLAUDE.md](infra/CLAUDE.md)
+Area-specific rules live alongside the code and auto-load when you work there:
+
 - Design record (`docs/`) — see [docs/CLAUDE.md](docs/CLAUDE.md)
 
 The rules below apply everywhere.

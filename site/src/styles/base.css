@@ -1,0 +1,172 @@
+header {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 16px;
+  padding: 14px var(--pad);
+  transition: color 0.4s;
+}
+header .logo svg {
+  display: block;
+  height: 16px;
+  width: auto;
+}
+header nav {
+  display: flex;
+  gap: clamp(12px, 2vw, 28px);
+  font-size: 16px;
+}
+header nav a {
+  padding-block: 9px;
+}
+nav a:hover,
+nav a[aria-current],
+footer a:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 48px;
+  padding: clamp(44px, 6svh, 90px) var(--pad) 34px;
+}
+footer nav {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  gap: 36px clamp(32px, 4.6vw, 76px);
+  font-size: 18px;
+}
+footer h2 {
+  margin-bottom: 6px;
+  font-size: 16px;
+  font-weight: 400;
+  color: #6a6470;
+}
+footer nav a {
+  display: block;
+  width: fit-content;
+  padding: 5px 0;
+}
+.sign {
+  width: min(40vw, 640px);
+}
+.sign small {
+  display: block;
+  margin-top: 16px;
+  text-align: right;
+  font-size: 15px;
+  color: #6a6470;
+}
+.wordmark svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.head {
+  padding: clamp(30px, 7vh, 80px) var(--pad) 30px;
+}
+.dek {
+  margin-top: 0.9em;
+  font-size: clamp(21px, 2.1vw, 31px);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  max-width: 27em;
+  text-wrap: pretty;
+}
+
+.text {
+  padding: clamp(40px, 6vw, 90px) var(--pad);
+  font-size: 22px;
+}
+.text > * {
+  max-width: 32em;
+}
+.text p + p {
+  margin-top: 1em;
+}
+.text h2 {
+  font-size: 38px;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  margin: 1.5em 0 0.5em;
+  text-wrap: balance;
+}
+.text .first {
+  font-size: 31px;
+  line-height: 1.22;
+  letter-spacing: -0.015em;
+}
+.text .first + p {
+  margin-top: 1.4em;
+}
+.text blockquote {
+  margin: 1.2em 0;
+  font-size: 46px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+.text li {
+  position: relative;
+  padding: 0 0 0.6em 1.5em;
+}
+/* The logo's triangle as a bullet. */
+.text li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.5em;
+  width: 0.75em;
+  height: 0.5em;
+  background: currentColor;
+  clip-path: polygon(0 82%, 84% 0, 100% 74%);
+}
+.text .next {
+  margin-top: 3em;
+}
+.next a {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.text pre {
+  margin: 1.4em 0;
+  padding: 20px;
+  background: #042c28;
+  color: #f6ecbc;
+}
+
+@media (max-width: 760px) {
+  header .logo svg {
+    height: 12px;
+  }
+  header nav {
+    gap: 12px;
+    font-size: 15px;
+  }
+  footer {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 52px;
+  }
+  footer nav {
+    gap: 30px 20px;
+    justify-content: space-between;
+  }
+  .sign {
+    width: 64vw;
+    margin-left: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  header {
+    transition: none;
+  }
+}

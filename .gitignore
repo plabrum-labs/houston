@@ -25,3 +25,9 @@ venv/
 # Build output
 dist/
 build/
+
+# Terraform
+.terraform/
+*.tfstate*
+tfplan
+plan_output.txt

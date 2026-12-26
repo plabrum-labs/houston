@@ -1,0 +1,29 @@
+---
+import { render, type CollectionEntry } from "astro:content";
+import Press from "../../layouts/Press.astro";
+import { getJobs } from "../../lib/content";
+
+export async function getStaticPaths() {
+  const jobs = await getJobs();
+  return jobs.map((job) => ({ params: { job: job.id }, props: { job } }));
+}
+
+interface Props {
+  job: CollectionEntry<"jobs">;
+}
+
+const { job } = Astro.props;
+const { title, location, type, summary } = job.data;
+const { Content } = await render(job);
+---
+
+<Press title={title} description={summary} kind="job">
+  <div class="head"><h1>{title}</h1><p class="dek">{location}. {type}.</p></div>
+  <div class="text">
+    <p class="first">{summary}</p>
+    <Content />
+    <h2>How to apply</h2>
+    <p>Send us something you’ve built or written, and a few sentences on what you’d want to work on here. A résumé helps but isn’t required. [Application address]</p>
+    <p class="next"><a href="/careers/">See all roles</a></p>
+  </div>
+</Press>

@@ -1,0 +1,17 @@
+---
+import Header from "./Header.astro";
+import { ObjectScene } from "../object/ObjectScene";
+
+interface Props {
+  /** Which product's backdrop colour to show before the shader has drawn anything. 0 is the white home page. */
+  tone: number;
+}
+
+const { tone } = Astro.props;
+---
+
+<div class="stage" data-tone={tone}>
+  <ObjectScene client:only="react" />
+  <Header />
+  <slot />
+</div>

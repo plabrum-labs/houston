@@ -1,0 +1,23 @@
+---
+import { getProducts } from "../lib/content";
+import Logo from "./Logo.astro";
+
+const products = await getProducts();
+const links = [
+  ...products.map(({ id, data }) => ({ name: data.name, href: `/${id}/` })),
+  { name: "Articles", href: "/articles/" },
+  { name: "Careers", href: "/careers/" },
+];
+
+function current(href: string): "page" | "true" | undefined {
+  if (Astro.url.pathname === href) return "page";
+  return Astro.url.pathname.startsWith(href) ? "true" : undefined;
+}
+---
+
+<header>
+  <a class="logo" href="/" aria-label="Houston Labs home"><Logo /></a>
+  <nav aria-label="Main">
+    {links.map(({ name, href }) => <a href={href} aria-current={current(href)}>{name}</a>)}
+  </nav>
+</header>

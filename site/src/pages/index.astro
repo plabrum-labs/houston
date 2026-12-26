@@ -1,0 +1,48 @@
+---
+import { Font } from "astro:assets";
+import Footer from "../components/Footer.astro";
+import Logo from "../components/Logo.astro";
+import Stage from "../components/Stage.astro";
+import { buttonVariants } from "../components/ui/button";
+import Base from "../layouts/Base.astro";
+import { getProducts } from "../lib/content";
+
+const products = await getProducts();
+const intro =
+  "We are a New York based systems research lab, deleting the parts of the stack that have outlived their purpose.";
+---
+
+<Base title="Houston Labs" description={intro} class="home">
+  <Font slot="head" cssVariable="--font-gentium" />
+  <Stage tone={0}>
+    <div class="hero">
+      <h1 class="wordmark" aria-label="Houston Labs">
+        <div>
+          <Logo class="wide" blue />
+          <Logo class="tall" blue stacked />
+          <span class="say">(<i><small>HOW</small>-stən</i>)</span>
+        </div>
+      </h1>
+      <p class="intro">{intro}</p>
+    </div>
+  </Stage>
+  <main>
+    <div class="lead-in"></div>
+    {products.map(({ id, data }) => (
+      <section class:list={["product", { light: data.backdrop === "dark" }]}>
+        <div>
+          <h2>{data.name}</h2>
+          <p class="line">{data.line}</p>
+          <p>{data.summary}</p>
+          {/* Not <Button asChild>: Astro hands React its children as raw HTML, so there is no link for it to style. */}
+          <a class={buttonVariants({ variant: "text", size: "text" })} href={`/${id}/`}>Read about {data.name}</a>
+        </div>
+      </section>
+    ))}
+    <div class="end"><Footer /></div>
+  </main>
+</Base>
+
+<script>
+  import "../scripts/home";
+</script>

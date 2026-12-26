@@ -1,0 +1,40 @@
+---
+import { Font } from "astro:assets";
+import "../styles/theme.css";
+
+interface Props {
+  title: string;
+  description: string;
+  /** Page kind, used by the stylesheets. */
+  class: string;
+  style?: string;
+}
+
+const { title, description, class: className, style } = Astro.props;
+const fullTitle = title === "Houston Labs" ? title : `${title} | Houston Labs`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=5" />
+    <link rel="icon" sizes="16x16 32x32 48x48" href="/favicon.ico?v=5" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:site_name" content="Houston Labs" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <Font cssVariable="--font-jost" preload />
+    <slot name="head" />
+  </head>
+  <body class={className} style={style}>
+    <slot />
+  </body>
+</html>

@@ -1,0 +1,32 @@
+---
+import { getProducts } from "../lib/content";
+import Logo from "./Logo.astro";
+
+const products = await getProducts();
+const groups = [
+  { title: "Products", links: products.map(({ id, data }) => ({ name: data.name, href: `/${id}/` })) },
+  { title: "Research", links: [{ name: "Articles", href: "/articles/" }] },
+  {
+    title: "Lab",
+    links: [
+      { name: "Houston Labs", href: "/" },
+      { name: "Careers", href: "/careers/" },
+    ],
+  },
+];
+---
+
+<footer>
+  <nav aria-label="Footer">
+    {groups.map(({ title, links }) => (
+      <div>
+        <h2>{title}</h2>
+        {links.map(({ name, href }) => <a href={href}>{name}</a>)}
+      </div>
+    ))}
+  </nav>
+  <div class="sign">
+    <div class="wordmark"><Logo blue /></div>
+    <small>Houston Labs © {new Date().getFullYear()}</small>
+  </div>
+</footer>
